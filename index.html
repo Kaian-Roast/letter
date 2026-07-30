@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thư xin đón đưa 💌</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#ffeecf);
+    overflow:hidden;
+}
+
+.page{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    width:420px;
+    max-width:90%;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    text-align:center;
+}
+
+h1{
+    color:#ff4d88;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    color:#555;
+    line-height:1.7;
+}
+
+.buttons{
+    margin-top:35px;
+    position:relative;
+    height:120px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    padding:14px 28px;
+    border-radius:50px;
+    font-size:18px;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff5f96;
+    color:white;
+    margin-right:15px;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:#ddd;
+    position:absolute;
+}
+
+#page2{
+    display:none;
+    flex-direction:column;
+    animation:fade .8s;
+}
+
+.big{
+    font-size:36px;
+    color:#ff4d88;
+    margin-bottom:20px;
+}
+
+.small{
+    font-size:22px;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="startPage" class="page">
+
+    <div class="startBox">
+
+        <h1>💌</h1>
+
+        <h2>Bạn có một lá thư mới</h2>
+
+        <p>Nhấn để mở thư</p>
+
+        <button id="openLetter">
+            MỞ THƯ
+        </button>
+
+    </div>
+
+</div>
+
+<div class="page" id="page1">
+
+<div class="card">
+
+<h1>💌 Lời thuyết phục chính đáng ✨</h1>
+
+<p>
+Dạ cục dàng ơi, thứ 7 tui làm sáng thiệt nên cũng phải dậy sớm !<br><br>
+
+Trùng hợp là bà cũng đi sớm, trời cũng còn tối xe bắt cũng khó, cũng lo !🥹✨<br>
+
+Nên là thay vì bắt xe, thì nhấc máy lên gọi cho số 0389735561 và tui sẽ đến đón nhé, hứa kêu đợi chỗ nào đợi chỗ đó, uy tín lun ✨.<br><br>
+
+Cổ đồng ý cho tui nhận cuốc này nha !✨? 🌷
+</p>
+
+<div class="buttons">
+
+<button id="yes">Đồng ý 💖</button>
+
+<button id="no">Khum 😝</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="page" id="page2">
+
+<div class="card">
+
+<div class="big">🥰 Cảm ơn cục dàng!</div>
+
+<div class="small">
+Để anh qua đón bé nhá !!! 🌸
+</div>
+
+</div>
+
+</div>
+
+<audio id="music">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+const music = document.getElementById("music");
+const openLetter = document.getElementById("openLetter");
+
+openLetter.onclick = function () {
+    document.getElementById("startPage").style.display = "none";
+    document.getElementById("page1").style.display = "flex";
+};
+function randomMove(){
+
+    const area=document.querySelector(".buttons");
+
+    const maxX=area.clientWidth-110;
+    const maxY=area.clientHeight-50;
+
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
+
+    no.style.left=x+"px";
+    no.style.top=y+"px";
+}
+
+randomMove();
+
+no.addEventListener("click",randomMove);
+
+yes.onclick=function(){
+
+
+    document.getElementById("page1").style.display="none";
+
+    document.getElementById("page2").style.display="flex";
+
+    music.currentTime = 0;
+    music.play();
+
+}
+
+</script>
+
+</body>
+</html>
